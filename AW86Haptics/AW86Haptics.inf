@@ -1,0 +1,60 @@
+;
+; AW86Haptics.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ProviderName%
+CatalogFile = AW86Haptics.cat
+DriverVer   =
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+AW86Haptics.sys = 1,,
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName% = Standard,NT$ARCH$.10.0...16299
+
+[Standard.NT$ARCH$.10.0...16299]
+%AW86Haptics_AW8697.DeviceDesc% = AW86Haptics_Device, ACPI\AWIC8697
+
+[AW86Haptics_Device.NT]
+CopyFiles = Drivers_Dir
+
+[Drivers_Dir]
+AW86Haptics.sys
+
+;-------------- Service installation
+[AW86Haptics_Device.NT.Services]
+AddService = AW86Haptics, %SPSVCINST_ASSOCSERVICE%, AW86Haptics_Service_Inst
+
+; -------------- AW86Haptics driver install sections
+[AW86Haptics_Service_Inst]
+DisplayName    = %AW86Haptics.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\AW86Haptics.sys
+
+[Strings]
+SPSVCINST_ASSOCSERVICE    = 0x00000002
+
+ProviderName           = "NetuserPRO"
+ManufacturerName       = "Awinic"
+DiskName               = "Awinic AW86 Haptics Installation Disk"
+
+AW86Haptics_AW8697.DeviceDesc = "Awinic AW8697 Haptics"
+
+AW86Haptics.SVCDESC    = "Awinic AW86 Haptics"
